@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Warehouses - Inventory Management</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><nav class="nav"><a class="brand" href="/">Inventory Management</a><div><a href="/dashboard">Dashboard</a><a href="/products">Products</a><a href="/warehouses">Warehouses</a><a href="/suppliers">Suppliers</a><a href="/inventory">Inventory</a><a href="/movements">Stock Movements</a></div></nav><main><h1>Warehouses</h1>
+<div class="success" th:if="${success}" th:text="${success}"></div>
+<div class="error" th:if="${error}" th:text="${error}"></div>
+<section class="panel"><h2>Add warehouse</h2><form th:action="@{/warehouses}" th:object="${warehouse}" method="post" class="fields"><label>Name<input required th:field="*{name}"></label><label>Location<input required th:field="*{location}"></label><button>Add warehouse</button></form></section><section class="panel"><h2>Warehouse list</h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Location</th></tr></thead><tbody><tr th:each="w : ${warehouses}"><td th:text="${w.id}"></td><td th:text="${w.name}"></td><td th:text="${w.location}"></td></tr></tbody></table></div></section>
+</main></body></html>
+
