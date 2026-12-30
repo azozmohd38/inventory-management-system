@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Products - Inventory Management</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><nav class="nav"><a class="brand" href="/">Inventory Management</a><div><a href="/dashboard">Dashboard</a><a href="/products">Products</a><a href="/warehouses">Warehouses</a><a href="/suppliers">Suppliers</a><a href="/inventory">Inventory</a><a href="/movements">Stock Movements</a></div></nav><main><h1>Products</h1>
+<div class="success" th:if="${success}" th:text="${success}"></div>
+<div class="error" th:if="${error}" th:text="${error}"></div>
+<section class="panel"><h2 th:text="${product.id == null ? 'Add product' : 'Edit product'}"></h2><form th:action="@{/products}" th:object="${product}" method="post" class="fields">
+<input type="hidden" th:field="*{id}"><label>Name<input required th:field="*{name}"></label><label>SKU<input required th:field="*{sku}"></label><label>Category<input th:field="*{category}"></label><label>Unit price (OMR)<input type="number" min="0" step="0.01" required th:field="*{price}"></label><label>Minimum stock<input type="number" min="0" required th:field="*{minimumStock}"></label><div class="actions"><button>Save product</button><a href="/products">Clear</a></div></form></section>
+<section class="panel"><h2>Product list</h2><form action="/products" method="get" class="search"><input name="keyword" placeholder="Search name or SKU" th:value="${keyword}"><button>Search</button></form><div class="table-wrap"><table><thead><tr><th>Name</th><th>SKU</th><th>Category</th><th>Price</th><th>Minimum</th><th>Actions</th></tr></thead><tbody><tr th:each="p : ${products}"><td th:text="${p.name}"></td><td th:text="${p.sku}"></td><td th:text="${p.category}"></td><td th:text="${p.price}"></td><td th:text="${p.minimumStock}"></td><td class="actions"><a th:href="@{/products/{id}/edit(id=${p.id})}">Edit</a><form th:action="@{/products/{id}/delete(id=${p.id})}" method="post"><button class="danger" onclick="return confirm('Delete this product?')">Delete</button></form></td></tr></tbody></table></div></section>
+</main></body></html>
+
