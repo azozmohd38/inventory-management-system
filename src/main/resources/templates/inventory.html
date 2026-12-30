@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Inventory - Inventory Management</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><nav class="nav"><a class="brand" href="/">Inventory Management</a><div><a href="/dashboard">Dashboard</a><a href="/products">Products</a><a href="/warehouses">Warehouses</a><a href="/suppliers">Suppliers</a><a href="/inventory">Inventory</a><a href="/movements">Stock Movements</a></div></nav><main><h1>Inventory</h1>
+<div class="success" th:if="${success}" th:text="${success}"></div>
+<div class="error" th:if="${error}" th:text="${error}"></div>
+<section class="panel"><form action="/inventory" method="get" class="search"><select name="warehouseId"><option value="">All warehouses</option><option th:each="w : ${warehouses}" th:value="${w.id}" th:text="${w.name}" th:selected="${warehouseId != null and warehouseId == w.id}"></option></select><button>Filter</button></form><div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Warehouse</th><th>Quantity</th><th>Status</th></tr></thead><tbody><tr th:each="item : ${stock}"><td th:text="${item.product.name}"></td><td th:text="${item.product.sku}"></td><td th:text="${item.warehouse.name}"></td><td th:text="${item.quantity}"></td><td><span th:if="${item.quantity <= item.product.minimumStock}" class="warning">Low stock</span><span th:unless="${item.quantity <= item.product.minimumStock}" class="good">Available</span></td></tr></tbody></table></div></section>
+</main></body></html>
+
